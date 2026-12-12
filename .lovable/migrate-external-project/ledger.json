@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "GitHub archive",
+    "outcome": "Import original TanStack pages and components",
+    "status": "verified",
+    "next_action": "None for the requested clone."
+  },
+  {
+    "capability": "schema",
+    "source": "21 source tables plus Cloud migrations",
+    "outcome": "Original hosted service retained without a data cutover, as requested.",
+    "status": "preserved",
+    "next_action": "No migration performed; original live rental records read successfully."
+  },
+  {
+    "capability": "records",
+    "source": "No record export",
+    "outcome": "Original hosted service retained without a data cutover, as requested.",
+    "status": "preserved",
+    "next_action": "No migration performed; original live rental records read successfully."
+  },
+  {
+    "capability": "auth identities",
+    "source": "Existing authentication configuration",
+    "outcome": "Preserve configuration; account verification pending",
+    "status": "preserved_unverified",
+    "next_action": "An authorized user must verify signed-in actions and live payment or identity provider flows."
+  },
+  {
+    "capability": "authorization",
+    "source": "Source role and policy logic",
+    "outcome": "Preserve original boundaries",
+    "status": "preserved_unverified",
+    "next_action": "An authorized user must verify signed-in actions and live payment or identity provider flows."
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "16 image pointers and icons",
+    "outcome": "All 18 original media files restored as project-owned assets; all 6 live rental galleries also load.",
+    "status": "verified",
+    "next_action": "None for the requested clone."
+  },
+  {
+    "capability": "external providers",
+    "source": "Render API, Chapa, Fayda",
+    "outcome": "Preserve; live verification pending",
+    "status": "preserved_unverified",
+    "next_action": "An authorized user must verify signed-in actions and live payment or identity provider flows."
+  },
+  {
+    "capability": "public endpoints",
+    "source": "API proxy and verification endpoints",
+    "outcome": "Preserve existing paths",
+    "status": "preserved_unverified",
+    "next_action": "An authorized user must verify signed-in actions and live payment or identity provider flows."
+  },
+  {
+    "capability": "callbacks",
+    "source": "Fayda callback and payment returns",
+    "outcome": "Preserve; provider verification pending",
+    "status": "preserved_unverified",
+    "next_action": "An authorized user must verify signed-in actions and live payment or identity provider flows."
+  },
+  {
+    "capability": "webhooks",
+    "source": "Source backend payment integrations",
+    "outcome": "Preserve source; external deployment unchanged",
+    "status": "preserved_unverified",
+    "next_action": "An authorized user must verify signed-in actions and live payment or identity provider flows."
+  },
+  {
+    "capability": "schedules",
+    "source": "Source backend",
+    "outcome": "Inspect; no schedule deployment requested",
+    "status": "preserved_unverified",
+    "next_action": "An authorized user must verify signed-in actions and live payment or identity provider flows."
+  },
+  {
+    "capability": "secrets",
+    "source": "Source .env",
+    "outcome": "Preserve byte-for-byte without displaying values",
+    "status": "verified",
+    "next_action": "None for the requested clone."
+  },
+  {
+    "capability": "cutover",
+    "source": "Existing hosted backend",
+    "outcome": "Original hosted service retained without a data cutover, as requested.",
+    "status": "preserved",
+    "next_action": "No migration performed; original live rental records read successfully."
+  },
+  {
+    "capability": "verification",
+    "source": "Preview and tests",
+    "outcome": "78 tests passed; desktop/mobile home, search, 6 rental detail pages, 14 other pages, and all 18 copied images checked.",
+    "status": "verified",
+    "next_action": "None for the requested clone."
+  }
+]
