@@ -4,6 +4,8 @@ export type Lang = "en" | "am";
 const KEY = "faydarent-lang";
 
 const en = {
+  "nav.home": "Home",
+  "nav.guides": "Guides",
   "nav.rentals": "Find Rentals",
   "nav.categories": "Categories",
   "nav.how": "How It Works",
@@ -42,6 +44,8 @@ const en = {
 export type TKey = keyof typeof en;
 
 const am: Record<TKey, string> = {
+  "nav.home": "መነሻ",
+  "nav.guides": "መመሪያዎች",
   "nav.rentals": "ኪራዮችን ይፈልጉ",
   "nav.categories": "ምድቦች",
   "nav.how": "እንዴት ይሰራል",

@@ -1,17 +1,34 @@
 import { Link } from "@tanstack/react-router";
-import { Bell, Languages, LayoutDashboard, LogOut, Menu, ShieldCheck, X } from "lucide-react";
+import { Bell, ChevronDown, Languages, LayoutDashboard, LogOut, Menu, ShieldCheck, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 const NAV = [
+  { to: "/", label: "nav.home" },
   { to: "/rentals", label: "nav.rentals" },
   { to: "/categories", label: "nav.categories" },
-  { to: "/how-it-works", label: "nav.how" },
   { to: "/verify", label: "nav.verify" },
-  { to: "/safety", label: "nav.safety" },
 ] as const;
+
+function GuidesMenu({ onDone, mobile = false }: { onDone?: () => void; mobile?: boolean }) {
+  const { t } = useI18n();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className={mobile ? "justify-start px-0 text-foreground" : "px-3 text-muted-foreground"}>
+          {t("nav.guides")}<ChevronDown aria-hidden className="h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="min-w-44">
+        <DropdownMenuItem asChild><Link to="/how-it-works" onClick={onDone}>{t("nav.how")}</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><Link to="/safety" onClick={onDone}>{t("nav.safety")}</Link></DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 function LanguageSelect() {
   const { lang, setLang, t } = useI18n();
@@ -88,13 +105,14 @@ export function SiteHeader() {
             <Link
               key={n.to}
               to={n.to}
-              activeOptions={{ exact: false }}
+              activeOptions={{ exact: n.to === "/" }}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
               activeProps={{ className: "text-foreground" }}
             >
               {t(n.label)}
             </Link>
           ))}
+          <GuidesMenu />
         </nav>
         <div className="hidden lg:flex items-center gap-2">
           <LanguageSelect />
@@ -119,6 +137,7 @@ export function SiteHeader() {
                 {t(n.label)}
               </Link>
             ))}
+            <GuidesMenu mobile onDone={() => setOpen(false)} />
             <div className="mt-2"><LanguageSelect /></div>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <AuthButtons onDone={() => setOpen(false)} />
