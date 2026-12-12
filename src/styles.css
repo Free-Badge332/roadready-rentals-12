@@ -179,3 +179,48 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
+
+/* Shared viewport constraints for imported dashboard popups and native dialogs. */
+.popup-content {
+  top: calc(var(--popup-top, 0px) + var(--popup-height, 100dvh) / 2);
+  max-height: calc(var(--popup-height, 100dvh) - 2rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.chat-panel {
+  height: min(640px, calc(var(--popup-height, 100dvh) - 2rem));
+}
+.fixed.inset-0.z-50:has(> div.bg-card) {
+  top: var(--popup-top, 0px);
+  bottom: auto;
+  height: var(--popup-height, 100dvh);
+  overflow: hidden;
+  padding: 1rem;
+  align-items: center;
+}
+.fixed.inset-0.z-50 > div.bg-card {
+  min-width: 0;
+  max-height: calc(var(--popup-height, 100dvh) - 2rem);
+  margin-block: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+dialog:modal {
+  max-height: calc(var(--popup-height, 100dvh) - 2rem);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+body:has(.fixed.inset-0.z-50 > div.bg-card), body:has(dialog:modal) { overflow: hidden; }
+@media (max-width: 639px) {
+  .fixed.inset-0.z-50 > div.bg-card { padding: 1rem; border-radius: 0.5rem; }
+  .fixed.inset-0.z-50 > div.bg-card .flex { min-width: 0; }
+  .fixed.inset-0.z-50 > div.bg-card .flex.justify-end { flex-wrap: wrap; }
+  .fixed.inset-0.z-50 > div.bg-card button { white-space: normal; height: auto; min-height: 2.5rem; }
+  .fixed.inset-0.z-50 > div.bg-card input,
+  .fixed.inset-0.z-50 > div.bg-card textarea,
+  .fixed.inset-0.z-50 > div.bg-card select,
+  .popup-content input, .popup-content textarea, .popup-content select { font-size: 1rem; min-width: 0; }
+  .popup-content button { white-space: normal; }
+}

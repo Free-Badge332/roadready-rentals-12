@@ -3,6 +3,8 @@ import { MessageSquare, Send, ShieldAlert, X, AlertCircle, Loader2 } from "lucid
 import { api } from "@/lib/api-client";
 import { toast } from "sonner";
 import { ago } from "./parts";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export type ChatViewer = "owner" | "renter" | "admin";
 
@@ -127,16 +129,8 @@ export function BookingChatModal({
         : "Chat with the owner";
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center sm:p-4"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Chat: ${listingTitle}`}
-    >
-      <div className="flex h-dvh w-full min-w-0 flex-col overflow-hidden bg-card shadow-2xl sm:h-[min(640px,calc(100dvh-2rem))] sm:max-w-xl sm:rounded-2xl sm:border sm:border-border">
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent showClose={false} className="chat-panel flex min-w-0 flex-col gap-0 overflow-hidden bg-card p-0 sm:max-w-xl sm:p-0">
         {/* Header */}
         <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
@@ -144,20 +138,20 @@ export function BookingChatModal({
               <MessageSquare className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="truncate text-sm font-semibold leading-tight sm:text-base">
+              <DialogTitle className="pr-0 text-sm font-semibold leading-tight sm:text-base">
                 {listingTitle}
-              </h3>
-              <p className="truncate text-xs text-muted-foreground">{subtitle}</p>
+              </DialogTitle>
+              <DialogDescription className="text-xs text-muted-foreground">{subtitle}</DialogDescription>
             </div>
           </div>
-          <button
+          <Button variant="ghost" size="icon"
             type="button"
             onClick={onClose}
             aria-label="Close chat"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             <X className="h-5 w-5" />
-          </button>
+          </Button>
         </div>
 
         {/* Safety notice */}
@@ -243,16 +237,16 @@ export function BookingChatModal({
             maxLength={1000}
             aria-label="Message"
           />
-          <button
+          <Button variant="accent" size="icon"
             type="submit"
             disabled={!text.trim() || sending}
             aria-label="Send message"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-          </button>
+          </Button>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

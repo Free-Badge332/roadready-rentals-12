@@ -33,3 +33,4 @@ use the editor.
 - Keep the target TanStack bootstrap and pinned framework versions when importing source; the hosted runtime depends on them.
 - Preserve original page composition and service integrations during clone work; avoid unrelated redesign or data cutover.
 - Store copied media in project-owned Lovable asset pointers; another project’s relative media pointers are not portable.
+- Keep popup sizing in the shared design system and track the visual viewport centrally; mobile keyboards must not cover popup actions.

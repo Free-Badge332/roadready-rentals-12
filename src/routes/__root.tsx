@@ -18,6 +18,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AutoTranslate } from "@/components/site/AutoTranslate";
 import faviconAsset from "@/assets/favicon.png.asset.json";
 import touchIconAsset from "@/assets/apple-touch-icon.png.asset.json";
+import { usePopupViewport } from "@/hooks/use-popup-viewport";
 
 function NotFoundComponent() {
   return (
@@ -130,6 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  usePopupViewport();
   const { queryClient } = Route.useRouteContext();
 
   return (

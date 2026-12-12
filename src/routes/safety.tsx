@@ -4,23 +4,7 @@ import { VerificationBadge } from "@/components/site/VerificationBadge";
 import { AntiFraudBanner } from "@/components/site/AntiFraudBanner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Lock,
-  Scale,
-  Camera,
-  KeyRound,
-  AlertTriangle,
-  ArrowRight,
-  Clock,
-  FileText,
-  Smartphone,
-  Building,
-  UserCheck,
-  ShieldAlert,
-  AlertCircle,
-  MessageSquare,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/safety")({
   head: () => ({
@@ -77,9 +61,6 @@ function Page() {
             {/* How it works */}
             <Card>
               <CardHeader className="pb-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent mb-1">
-                  <UserCheck className="h-5 w-5" />
-                </div>
                 <CardTitle className="text-sm font-bold">How Verification Works</CardTitle>
               </CardHeader>
               <CardContent>
@@ -95,9 +76,6 @@ function Page() {
             {/* What is verified */}
             <Card className="border-emerald-500/20 bg-emerald-500/5">
               <CardHeader className="pb-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-1">
-                  <CheckCircle2 className="h-5 w-5" />
-                </div>
                 <CardTitle className="text-sm font-bold">What the Platform Verifies</CardTitle>
               </CardHeader>
               <CardContent>
@@ -113,9 +91,6 @@ function Page() {
             {/* What it does NOT guarantee */}
             <Card className="border-amber-500/20 bg-amber-500/5">
               <CardHeader className="pb-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 mb-1">
-                  <AlertCircle className="h-5 w-5" />
-                </div>
                 <CardTitle className="text-sm font-bold">
                   What Verification Does NOT Guarantee
                 </CardTitle>
@@ -248,32 +223,25 @@ function Page() {
             {(
               [
                 {
-                  icon: KeyRound,
                   title: "6-Digit Check-in Passcode",
                   body: "The renter generates an encrypted 6-digit passcode on their dashboard, providing it to the owner only in person after inspecting the asset.",
                 },
                 {
-                  icon: Camera,
                   title: "Check-in Condition Photos",
                   body: "The owner uploads multi-angle photos capturing exterior, interior, and pre-existing blemishes before releasing the asset.",
                 },
                 {
-                  icon: FileText,
                   title: "Odometer & Fuel Tracking",
                   body: "For vehicle and machinery rentals, exact odometer readings and fuel tank percentages are cryptographically logged at both exchange points.",
                 },
                 {
-                  icon: Scale,
                   title: "Check-out Comparison",
                   body: "Upon return, return photos are recorded. Arbitrators compare check-out photos against check-in records to objectively assess any reported damage.",
                 },
               ] as const
-            ).map(({ icon: Icon, title, body }) => (
+            ).map(({ title, body }) => (
               <Card key={title}>
                 <CardContent className="pt-6 space-y-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 mb-2">
-                    <Icon className="h-5 w-5" />
-                  </div>
                   <p className="font-bold text-sm">{title}</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">{body}</p>
                 </CardContent>
@@ -301,7 +269,6 @@ function Page() {
               {(
                 [
                   {
-                    icon: Clock,
                     label: "1. Filing Deadlines",
                     body: (
                       <>
@@ -312,25 +279,22 @@ function Page() {
                     ),
                   },
                   {
-                    icon: Lock,
                     label: "2. Automatic Custody Freeze",
                     body: "The moment a dispute is opened, owner payouts and renter security deposits are placed on hold in platform escrow.",
                   },
                   {
-                    icon: MessageSquare,
                     label: "3. Rebuttal & Discussion",
                     body: "The respondent is notified immediately and can submit rebuttal explanations and counter-photos inside the monitored in-app discussion channel.",
                   },
                   {
-                    icon: Scale,
                     label: "4. Binding Settlement Order",
                     body: "Administrators review handover photos, claims, and chat records to issue an order: releasing payout, refunding deposits, or retaining damages.",
                   },
                 ] as const
-              ).map(({ icon: Icon, label, body }) => (
+              ).map(({ label, body }) => (
                 <div key={label} className="space-y-2">
                   <div className="font-bold text-xs text-accent flex items-center gap-1.5">
-                    <Icon className="h-4 w-4" /> {label}
+                    {label}
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">{body}</p>
                 </div>
@@ -374,7 +338,7 @@ function Page() {
               <Card key={title} className="border-destructive/20 bg-destructive/5">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-sm font-bold text-destructive flex items-center gap-1.5">
-                    <AlertTriangle className="h-4 w-4 shrink-0" /> {title}
+                    {title}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -403,9 +367,6 @@ function Page() {
           <div className="grid gap-6 md:grid-cols-2">
             <Card>
               <CardHeader className="pb-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent mb-1">
-                  <Smartphone className="h-5 w-5" />
-                </div>
                 <CardTitle className="text-sm font-bold">
                   Fake SMS &amp; Receipt Alterations
                 </CardTitle>
@@ -428,9 +389,6 @@ function Page() {
 
             <Card>
               <CardHeader className="pb-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent mb-1">
-                  <Building className="h-5 w-5" />
-                </div>
                 <CardTitle className="text-sm font-bold">
                   Official Platform Payment Accounts
                 </CardTitle>
@@ -460,9 +418,6 @@ function Page() {
         <div className="grid gap-8 lg:grid-cols-2">
           <Card id="otp-pin-protection">
             <CardHeader className="pb-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent mb-1">
-                <Lock className="h-5 w-5" />
-              </div>
               <CardTitle className="text-sm font-bold">OTP &amp; PIN Safeguards</CardTitle>
               <CardDescription className="text-xs leading-relaxed">
                 Your credentials are your personal signature. FaydaRent employees and landlords will
@@ -489,9 +444,6 @@ function Page() {
 
           <Card id="off-platform-warnings" className="border-destructive/20 bg-destructive/5">
             <CardHeader className="pb-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/15 text-destructive mb-1">
-                <ShieldAlert className="h-5 w-5" />
-              </div>
               <CardTitle className="text-sm font-bold text-destructive">
                 Off-Platform Payment Warnings
               </CardTitle>
